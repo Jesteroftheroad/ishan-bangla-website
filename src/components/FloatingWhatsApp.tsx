@@ -1,9 +1,14 @@
-const WA = 'https://wa.me/919395616617?text=Hi%2C%20I%20want%20to%20chat%20with%20Ishan%20Bangla.'
+import { useLocation } from 'react-router-dom'
+import { wa } from '../data/site'
 
 export default function FloatingWhatsApp() {
+  const { pathname } = useLocation()
+  const message = pathname === '/advertise'
+    ? 'Hi Ishan Bangla, please help me choose an ad package.'
+    : 'Hi Ishan Bangla, I have a question.'
   return (
     <a
-      href={WA}
+      href={wa(message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

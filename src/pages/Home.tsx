@@ -1,63 +1,25 @@
 /* =========================================================================
    Ishan Bangla — Home page
-   React 19 + TypeScript · Tailwind CSS v4 · motion/react v11
+   React 19 + TypeScript · Tailwind CSS v4
    ========================================================================= */
 
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, animate, useInView, type Variants } from 'motion/react'
-
-/* ── Motion primitives ───────────────────────────────────────────────────── */
-const EASE: [number, number, number, number] = [0.2, 0.8, 0.2, 1]
-
-const reveal: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  show: (delay = 0) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.8, ease: EASE, delay },
-  }),
-}
-const VP = { once: true, amount: 0.25 } as const
-
-function Reveal({ children, delay = 0, className, as = 'div' }: {
-  children: React.ReactNode; delay?: number; className?: string; as?: keyof typeof motion
-}) {
-  const Comp = motion[as] as typeof motion.div
-  return (
-    <Comp className={className} custom={delay} variants={reveal}
-      initial="hidden" whileInView="show" viewport={VP}>
-      {children}
-    </Comp>
-  )
-}
-
-/* ── Count-up ────────────────────────────────────────────────────────────── */
-function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.6 })
-  const [val, setVal] = useState(0)
-  useEffect(() => {
-    if (!inView) return
-    const c = animate(0, to, { duration: 1.5, ease: 'easeOut', onUpdate: v => setVal(Math.round(v)) })
-    return () => c.stop()
-  }, [inView, to])
-  return <span ref={ref}>{val.toLocaleString('en-US')}{suffix}</span>
-}
+import { BUNDLES, LOWEST_PRICE, packageLink, rupees } from '../data/ads'
+import { SOCIAL, stat, totalMonthlyViews } from '../data/site'
+import { Reveal } from '../components/Reveal'
 
 /* ── Data ────────────────────────────────────────────────────────────────── */
 const STATS = [
-  { to: 265,  suffix: 'K', label: ['YouTube',   'Subscribers'] },
-  { to: 115,  suffix: 'K', label: ['Facebook',  'Followers']   },
-  { to: 15,   suffix: 'M', label: ['Monthly',   'Views']       },
-  { to: 800,  suffix: '+', label: ['Cable TV',  'Households']  },
+  { value: stat('youtubeSubscribers'), label: ['YouTube',   'Subscribers'] },
+  { value: stat('facebookFollowers'),  label: ['Facebook',  'Followers']   },
+  { value: stat('instagramFollowers'), label: ['Instagram', 'Followers']   },
+  { value: stat('cableHouseholds'),    label: ['Cable TV',  'Households']  },
 ] as const
 
 const ADV_LINES = ['YOUR BRAND.', 'BARAK VALLEY\'S', 'ATTENTION.']
 
-const YT  = 'https://www.youtube.com/@Ishanbanglanews'
-const FB  = 'https://facebook.com/profile.php?id=100063811603096'
-const IG  = 'https://www.instagram.com/ishan_banglanews/'
-const WA  = 'https://wa.me/919395616617?text=Hi%2C%20I%20want%20to%20advertise%20on%20Ishan%20Bangla.'
+const { youtube: YT, facebook: FB, instagram: IG } = SOCIAL
+const FEATURED = BUNDLES.find(b => b.highlight)!
 
 const VALUES = [
   { label: 'Truth First',  body: 'Verified, on-the-ground reporting from across the Barak Valley.'  },
@@ -92,14 +54,19 @@ function IGIcon() {
 function Hero() {
   return (
     <section
-      className="relative flex h-screen min-h-[600px] w-full flex-col items-center justify-center overflow-hidden"
-      style={{
-        backgroundImage: "url('/assets/hero-silchar.png')",
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-      }}
+      className="relative flex h-[calc(100svh-92px)] min-h-[560px] w-full flex-col items-center justify-center overflow-hidden"
     >
+      <picture>
+        <source media="(max-width: 640px)" srcSet="/assets/hero-mobile.webp" width={600} height={888} />
+        <img
+          src="/assets/hero-1772.webp"
+          alt="Silchar clock tower and the bridge over the Barak river at dusk"
+          width={1772}
+          height={888}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
       {/* Dark gradient overlay */}
       <div
         className="absolute inset-0 z-[1]"
@@ -111,36 +78,24 @@ function Hero() {
 
       {/* Title */}
       <div className="relative z-[2] px-6 text-center">
-        <motion.h1
-          className="font-bengali text-[clamp(72px,14vw,190px)] font-extrabold leading-[0.9] -tracking-[2px] [white-space:nowrap]"
-          style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}
-          initial={{ opacity: 0, filter: 'blur(18px)' }}
-          animate={{ opacity: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
-        >
-          <span className="text-white">ঈশান</span>
-          <span className="text-signal"> বাংলা</span>
-        </motion.h1>
-        <motion.p
-          className="mt-5 font-bebas text-[18px] tracking-[0.3em] text-white/90 md:mt-8"
-          style={{ textShadow: '0 2px 30px rgba(0,0,0,0.8)' }}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.9 }}
-        >
+        <h1 style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}>
+          <span lang="bn" className="block font-bengali text-[clamp(60px,14vw,190px)] font-extrabold leading-[1.05] -tracking-[2px] [white-space:nowrap]">
+            <span className="text-white">ঈশান</span>
+            <span className="text-signal"> বাংলা</span>
+          </span>
+          <span className="mt-4 block font-bebas text-[clamp(24px,3.4vw,44px)] leading-tight tracking-[0.06em] text-white">
+            Ishan Bangla: Silchar &amp; Barak Valley News
+          </span>
+        </h1>
+        <p className="mt-4 font-bebas text-[18px] tracking-[0.16em] text-white/90 sm:tracking-[0.3em]" style={{ textShadow: '0 2px 30px rgba(0,0,0,0.8)' }}>
           BARAK VALLEY'S FASTEST GROWING MEDIA CHANNEL
-        </motion.p>
+        </p>
       </div>
 
       {/* Bottom strip — tagline + social icons + scroll indicator */}
-      <motion.div
-        className="absolute inset-x-0 bottom-0 z-[2] flex h-14 items-center justify-between border-t border-white/10 px-5 md:px-10 lg:px-16 backdrop-blur-sm"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: EASE, delay: 1.5 }}
-      >
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35 hidden sm:block">
-          65M+ Monthly Reach · Silchar, Assam
+      <div className="absolute inset-x-0 bottom-0 z-[2] flex h-14 items-center justify-between border-t border-white/10 px-5 md:px-10 lg:px-16 backdrop-blur-sm">
+        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/70 hidden sm:block">
+          {totalMonthlyViews ? `${totalMonthlyViews} monthly views across platforms · ` : ''}Silchar, Assam
         </span>
 
         {/* Social icons */}
@@ -152,17 +107,17 @@ function Hero() {
           ].map(({ href, label, Icon }) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer"
               aria-label={label}
-              className="text-white/40 hover:text-white hover:scale-110 transition-all duration-150">
+              className="text-white/70 hover:text-white hover:scale-110 transition-all duration-150">
               <Icon />
             </a>
           ))}
         </div>
 
-        <span className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
+        <span className="hidden items-center gap-3 font-mono text-[10px] sm:mr-14 sm:flex uppercase tracking-[0.2em] text-white/70">
           Scroll
           <span className="scroll-line" />
         </span>
-      </motion.div>
+      </div>
     </section>
   )
 }
@@ -172,15 +127,15 @@ function Statement() {
   return (
     <section className="bg-black px-5 py-[clamp(100px,20vh,200px)] text-center md:px-10 lg:px-16">
       <div className="mx-auto max-w-[1100px]">
-        <Reveal as="div" className="font-bebas text-[clamp(72px,12vw,150px)] leading-[0.92] tracking-wide text-white">
-          35 MILLION PEOPLE.
+        <Reveal as="div" className="font-bebas text-[clamp(56px,12vw,150px)] leading-[0.92] tracking-wide text-white">
+          BARAK VALLEY'S NEWS.
         </Reveal>
-        <Reveal as="div" delay={0.35} className="font-bebas text-[clamp(72px,12vw,150px)] leading-[0.92] tracking-wide text-signal">
-          EVERY MONTH.
+        <Reveal as="div" delay={0.35} className="font-bebas text-[clamp(56px,12vw,150px)] leading-[0.92] tracking-wide text-signal">
+          EVERY DAY.
         </Reveal>
-        <Reveal as="p" delay={0.65} className="mx-auto mt-8 max-w-[560px] font-serif text-lg leading-[1.65] text-white/55 md:mt-11">
-          Across YouTube, Facebook, Instagram and Cable TV — Ishan Bangla is where
-          Barak Valley gets its news. Every single day.
+        <Reveal as="p" delay={0.65} className="mx-auto mt-8 max-w-[560px] font-serif text-lg leading-[1.65] text-white/70 md:mt-11">
+          Silchar news and Barak Valley news in Bengali, on YouTube, Facebook, Instagram and cable TV.{' '}
+          <span lang="bn" className="font-bengali">শিলচর খবর, বরাক উপত্যকার খবর, প্রতিদিন ঈশান বাংলায়।</span>
         </Reveal>
 
         <div className="mx-auto mt-14 grid max-w-[900px] grid-cols-2 gap-y-10 md:mt-20 md:grid-cols-4 md:gap-y-0">
@@ -189,10 +144,10 @@ function Statement() {
               className={`relative px-3 md:px-6 lg:px-8 ${
                 i > 0 ? "md:before:absolute md:before:left-0 md:before:top-1/2 md:before:h-14 md:before:w-px md:before:-translate-y-1/2 md:before:bg-white/10 md:before:content-['']" : ''
               }`}>
-              <div className="font-bebas text-[clamp(38px,4.5vw,50px)] leading-none tabular-nums text-white">
-                <CountUp to={s.to} suffix={s.suffix} />
+              <div className={`font-bebas leading-none tabular-nums text-white ${s.value === 'On request' ? 'text-[26px]' : 'text-[clamp(38px,4.5vw,50px)]'}`}>
+                {s.value}
               </div>
-              <div className="mt-2.5 font-mono text-[10px] uppercase leading-[1.5] tracking-[0.16em] text-white/38">
+              <div className="mt-2.5 font-mono text-[10px] uppercase leading-[1.5] tracking-[0.16em] text-white/70">
                 {s.label[0]}<br />{s.label[1]}
               </div>
             </Reveal>
@@ -257,22 +212,15 @@ function VideoCard({ id, title, tag, delay }: { id: string; title: string; tag: 
   const thumb = `https://img.youtube.com/vi/${id}/hqdefault.jpg`
 
   return (
-    <motion.a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay, ease: EASE }}
-      className="group block"
-    >
+    <Reveal delay={delay}><a href={url} target="_blank" rel="noopener noreferrer" className="group block">
       {/* Thumbnail */}
       <div className="relative aspect-video overflow-hidden bg-white/[0.04] mb-4">
         <img
           src={thumb}
           alt={title}
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          width={480}
+          height={360}
           loading="lazy"
         />
         {/* Play button */}
@@ -285,16 +233,16 @@ function VideoCard({ id, title, tag, delay }: { id: string; title: string; tag: 
         <div className="absolute bottom-0 inset-x-0 h-[2px] bg-signal scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out origin-left" />
         {/* Tag chip */}
         <div className="absolute top-3 left-3">
-          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white bg-signal/90 px-2 py-0.5">
+          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-white bg-signal px-2 py-0.5">
             {tag}
           </span>
         </div>
       </div>
       {/* Title */}
-      <h3 className="font-bengali text-[15px] leading-snug text-white/85 group-hover:text-white transition-colors duration-150 line-clamp-2">
+      <h3 lang="bn" className="font-bengali text-[15px] leading-snug text-white/85 group-hover:text-white transition-colors duration-150 line-clamp-2">
         {title}
       </h3>
-    </motion.a>
+    </a></Reveal>
   )
 }
 
@@ -312,7 +260,7 @@ function LatestVideos() {
             </h2>
           </div>
           <a href={YT} target="_blank" rel="noopener noreferrer"
-            className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-white/40 hover:text-white transition-colors duration-150 hidden sm:block">
+            className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-white/70 hover:text-white transition-colors duration-150 hidden sm:block">
             View All →
           </a>
         </Reveal>
@@ -335,7 +283,7 @@ function Broadcast() {
         <Reveal as="div" className="font-bebas text-[clamp(56px,9vw,110px)] leading-[0.94] tracking-wide text-white">
           NOT JUST NEWS.
         </Reveal>
-        <Reveal as="div" delay={0.25} className="font-bebas text-[clamp(56px,9vw,110px)] leading-[0.94] tracking-wide text-white/25">
+        <Reveal as="div" delay={0.25} className="font-bebas text-[clamp(56px,9vw,110px)] leading-[0.94] tracking-wide text-white/50">
           YOUR COMMUNITY. YOUR STORIES.
         </Reveal>
 
@@ -343,7 +291,7 @@ function Broadcast() {
           {VALUES.map((v, i) => (
             <Reveal key={v.label} delay={i * 0.12} className="border-t-2 border-signal pt-5 text-left">
               <div className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-white">{v.label}</div>
-              <p className="font-serif text-[15px] leading-[1.6] text-white/55">{v.body}</p>
+              <p className="font-serif text-[15px] leading-[1.6] text-white/70">{v.body}</p>
             </Reveal>
           ))}
         </div>
@@ -364,23 +312,17 @@ function AdvertiseCta() {
             </span>
           </Reveal>
 
-          <motion.h2
-            className="mb-6 font-bebas text-[clamp(56px,7.5vw,96px)] leading-[0.9] tracking-wide text-ink"
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.25 } } }}
-          >
+          <h2 className="mb-6 font-bebas text-[clamp(56px,7.5vw,96px)] leading-[0.9] tracking-wide text-ink">
             {ADV_LINES.map(ln => (
-              <motion.span key={ln} className="block"
-                variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}>
+              <span key={ln} className="block">
                 {ln}
-              </motion.span>
+              </span>
             ))}
-          </motion.h2>
+          </h2>
 
           <Reveal as="p" delay={0.25} className="mb-8 max-w-[44ch] font-serif text-lg leading-[1.65] text-ink/65">
-            65 million monthly views across platforms. Starting at ₹600. Cable TV included free.
+            {totalMonthlyViews ? `${totalMonthlyViews} monthly views across platforms. ` : ''}
+            Starting at {LOWEST_PRICE}. Cable TV included free.
           </Reveal>
 
           <Reveal delay={0.4} className="flex flex-wrap gap-4">
@@ -388,16 +330,16 @@ function AdvertiseCta() {
               className="inline-flex items-center gap-2.5 border-2 border-ink bg-ink px-8 pb-[13px] pt-[17px] font-bebas text-[22px] leading-none tracking-wide text-white transition-transform duration-200 hover:-translate-y-[3px]">
               See Ad Packages →
             </Link>
-            <a href={WA} target="_blank" rel="noopener noreferrer"
+            <a href={packageLink(FEATURED.name, FEATURED.days, FEATURED.price)} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 border-2 border-ink bg-wa px-8 pb-[13px] pt-[17px] font-bebas text-[22px] leading-none tracking-wide text-ink transition-transform duration-200 hover:-translate-y-[3px]">
-              WhatsApp Us
+              Book {FEATURED.name}
             </a>
           </Reveal>
         </div>
 
         <Reveal delay={0.15} className="flex flex-col items-center justify-center text-center">
-          <div className="font-bebas text-[clamp(90px,16vw,170px)] leading-[0.82] tracking-wide text-signal/55">65M+</div>
-          <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/30">Monthly Reach</div>
+          <div className="font-bebas text-[clamp(90px,14vw,150px)] leading-[0.82] tracking-wide text-signal">{rupees(FEATURED.price)}</div>
+          <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/70">{FEATURED.name}, {FEATURED.days} days</div>
         </Reveal>
       </div>
     </section>
@@ -407,19 +349,13 @@ function AdvertiseCta() {
 /* ── Page ────────────────────────────────────────────────────────────────── */
 export default function Home() {
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="pt-[92px] bg-black"
-    >
+    <main className="pt-[92px] bg-black">
       <div className="grain" aria-hidden />
       <Hero />
       <Statement />
       <LatestVideos />
       <Broadcast />
       <AdvertiseCta />
-    </motion.main>
+    </main>
   )
 }

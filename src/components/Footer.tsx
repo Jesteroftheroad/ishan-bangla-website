@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
+import { EMAIL, PHONE_DISPLAY, SOCIAL, wa } from '../data/site'
 
-const YT  = 'https://www.youtube.com/@Ishanbanglanews'
-const FB  = 'https://facebook.com/profile.php?id=100063811603096'
-const IG  = 'https://www.instagram.com/ishan_banglanews/'
-const WA  = 'https://wa.me/919395616617'
+const { youtube: YT, facebook: FB, instagram: IG } = SOCIAL
+const WA = wa('Hi Ishan Bangla, I have a question.')
 
 export default function Footer() {
   return (
@@ -11,32 +10,35 @@ export default function Footer() {
       {/* ── Main columns ── */}
       <div className="max-w-6xl mx-auto px-5 md:px-10 lg:px-16 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
 
-        {/* LEFT — actual logo image (only place sitewide) + tagline + socials */}
+        {/* LEFT — logo image + tagline + socials */}
         <div>
           <img
-            src="/assets/logo.png"
-            alt="Ishan Bangla News"
-            className="h-14 w-auto object-contain mb-5"
+            src="/assets/logo-360.webp"
+            alt="Ishan Bangla logo"
+            width={360}
+            height={246}
+            loading="lazy"
+            className="h-20 w-auto bg-white p-1.5 mb-5"
           />
-          <p className="font-serif text-sm italic text-white/50 leading-relaxed mb-6">
+          <p className="font-serif text-sm italic text-white/70 leading-relaxed mb-6">
             Always first. Always accurate.<br />
             The voice of Barak Valley since day one.
           </p>
           <div className="flex items-center gap-4">
             <a href={YT}  target="_blank" rel="noopener noreferrer" aria-label="YouTube"
-              className="text-white/40 hover:text-white transition-colors duration-150">
+              className="text-white/70 hover:text-white transition-colors duration-150">
               <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
                 <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
               </svg>
             </a>
             <a href={FB}  target="_blank" rel="noopener noreferrer" aria-label="Facebook"
-              className="text-white/40 hover:text-white transition-colors duration-150">
+              className="text-white/70 hover:text-white transition-colors duration-150">
               <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
               </svg>
             </a>
             <a href={IG}  target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-              className="text-white/40 hover:text-white transition-colors duration-150">
+              className="text-white/70 hover:text-white transition-colors duration-150">
               <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
               </svg>
@@ -46,7 +48,7 @@ export default function Footer() {
 
         {/* CENTER — Navigation */}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-signal mb-5">Navigate</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white mb-5">Navigate</p>
           <ul className="flex flex-col gap-3">
             {[
               { to: '/',          label: 'Home'        },
@@ -56,7 +58,7 @@ export default function Footer() {
               { to: '/about',     label: 'About'       },
             ].map(({ to, label }) => (
               <li key={to}>
-                <Link to={to} className="font-serif text-sm text-white/60 hover:text-white transition-colors duration-150">
+                <Link to={to} className="font-serif text-sm text-white/70 hover:text-white transition-colors duration-150">
                   {label}
                 </Link>
               </li>
@@ -66,22 +68,22 @@ export default function Footer() {
 
         {/* RIGHT — Contact */}
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-signal mb-5">Contact</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white mb-5">Contact</p>
           <ul className="flex flex-col gap-3">
             <li>
               <a href={WA} target="_blank" rel="noopener noreferrer"
-                className="font-serif text-sm text-white/60 hover:text-white transition-colors duration-150">
-                +91 93956 16617
+                className="font-serif text-sm text-white/70 hover:text-white transition-colors duration-150">
+                {PHONE_DISPLAY}
               </a>
             </li>
             <li>
-              <a href="mailto:ishanbanglanews@gmail.com"
-                className="font-serif text-sm text-white/60 hover:text-white transition-colors duration-150">
-                ishanbanglanews@gmail.com
+              <a href={`mailto:${EMAIL}`}
+                className="font-serif text-sm text-white/70 hover:text-white transition-colors duration-150">
+                {EMAIL}
               </a>
             </li>
             <li>
-              <span className="font-serif text-sm text-white/40">Silchar, Assam, India</span>
+              <span className="font-serif text-sm text-white/70">Silchar, Assam, India</span>
             </li>
           </ul>
         </div>
@@ -89,10 +91,10 @@ export default function Footer() {
 
       {/* ── Bottom bar ── */}
       <div className="border-t border-white/10 px-5 md:px-10 lg:px-16 py-5 max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <span className="font-mono text-[11px] text-white/30 uppercase tracking-widest">
+        <span className="font-mono text-[11px] text-white/60 uppercase tracking-widest">
           © 2026 Ishan Bangla. All rights reserved.
         </span>
-        <span className="font-mono text-[11px] text-white/20 uppercase tracking-widest">
+        <span className="font-mono text-[11px] text-white/60 uppercase tracking-widest">
           Silchar · Barak Valley · Assam
         </span>
       </div>

@@ -3,8 +3,14 @@
    Tailwind CSS v4 (CSS-first) entry point
    ========================================================= */
 
-/* Google Fonts — must precede the Tailwind import */
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap");
+/* Self-hosted fonts (no request to Google) */
+@import "@fontsource/bebas-neue/latin-400.css";
+@import "@fontsource/bebas-neue/latin-ext-400.css"; /* has the ₹ sign */
+@import "@fontsource/ibm-plex-serif/latin-400.css";
+@import "@fontsource/ibm-plex-serif/latin-400-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/noto-sans-bengali/bengali-400.css";
+@import "@fontsource/noto-sans-bengali/bengali-800.css";
 
 @import "tailwindcss";
 
@@ -35,6 +41,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 92px; /* fixed header */
   }
   body {
     background: var(--color-parchment);
@@ -79,15 +86,6 @@
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 220px 220px;
-    animation: grainDrift 14s linear infinite;
-    will-change: background-position;
-  }
-  @keyframes grainDrift {
-    from { background-position: 0 0; }
-    to   { background-position: 220px 220px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .grain { animation: none; }
   }
 
   /* ---- Home: cinematic hero texture ---- */
@@ -140,6 +138,14 @@
   }
 }
 
+/* ---- Scroll reveal (components/Reveal.tsx) ---- */
+.reveal-wait { opacity: 0; translate: 0 24px; }
+.reveal-wait.reveal-in {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 /* ---- Scrollbar ---- */
 ::-webkit-scrollbar       { width: 6px; }
 ::-webkit-scrollbar-track { background: #f5f2eb; }
@@ -154,6 +160,9 @@
   animation: ticker-scroll 28s linear infinite;
 }
 .ticker-inner:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-inner, .wa-ping { animation: none !important; }
+}
 
 /* ---- Floating hero card animations (Home page) ---- */
 @keyframes float-a {

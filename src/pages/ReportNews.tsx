@@ -1,27 +1,11 @@
 /* =========================================================================
    Ishan Bangla — Report News page  (Apple-minimal redesign)
-   React 19 + TypeScript · Tailwind CSS v4 · motion/react v11
+   React 19 + TypeScript · Tailwind CSS v4
    ========================================================================= */
 
 import { useState } from 'react'
-import { motion, type Variants } from 'motion/react'
-
-/* ── Motion ──────────────────────────────────────────────────────────────── */
-const EASE: [number, number, number, number] = [0.2, 0.8, 0.2, 1]
-const VP = { once: true, amount: 0.25 } as const
-
-const reveal: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: (d = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE, delay: d } }),
-}
-function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div className={className} custom={delay} variants={reveal}
-      initial="hidden" whileInView="show" viewport={VP}>
-      {children}
-    </motion.div>
-  )
-}
+import { wa } from '../data/site'
+import { Reveal } from '../components/Reveal'
 
 /* ── Data ────────────────────────────────────────────────────────────────── */
 const STEPS = [
@@ -42,8 +26,10 @@ const GUIDELINES = [
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink/45 block mb-2">{label}</label>
-      {children}
+      <label>
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/70 block mb-2">{label}</span>
+        {children}
+      </label>
     </div>
   )
 }
@@ -63,40 +49,27 @@ export default function ReportNews() {
     if (loc)   parts.push(`Location: ${loc}`)
     if (story) parts.push(`Story: ${story}`)
     window.open(
-      `https://wa.me/919395616617?text=${encodeURIComponent(parts.join('\n'))}`,
+      wa(parts.join('\n')),
       '_blank', 'noopener,noreferrer'
     )
   }
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="pt-[92px]"
-    >
+    <main className="pt-[92px]">
 
       {/* HERO */}
       <section className="bg-[#0a0a0a] border-b border-signal/60 px-5 md:px-10 lg:px-16 py-20 md:py-28">
         <div className="max-w-6xl mx-auto">
-          <motion.h1
-            className="font-bebas text-[clamp(48px,8vw,120px)] text-white leading-[0.9] mb-5"
-            initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE }}>
+          <h1 className="font-bebas text-[clamp(48px,8vw,120px)] text-white leading-[0.9] mb-5">
             You Saw It<br /><span className="text-signal">First.</span>
-          </motion.h1>
-          <motion.p
-            className="font-serif text-[18px] text-white/55 max-w-xl leading-relaxed"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}>
+          </h1>
+          <p className="font-serif text-[18px] text-white/70 max-w-xl leading-relaxed">
             Be a community journalist. Share what you witnessed and let us bring your story
-            to 35 million people across Barak Valley.
-          </motion.p>
-          <motion.p
-            className="font-mono text-[11px] uppercase tracking-widest text-white/28 mt-4"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: EASE, delay: 0.4 }}>
+            to the Barak Valley.
+          </p>
+          <p className="font-mono text-[11px] uppercase tracking-widest text-white/70 mt-4">
             Identity kept confidential on request.
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -112,14 +85,11 @@ export default function ReportNews() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {STEPS.map(({ n, title, body }, i) => (
-              <motion.div key={n}
-                initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
-                viewport={VP} transition={{ duration: 0.65, delay: i * 0.1, ease: EASE }}
-                className="bg-white border border-ink/10 px-7 py-8 flex flex-col gap-4">
+              <Reveal delay={i * 0.1} key={n} className="bg-white border border-ink/10 px-7 py-8 flex flex-col gap-4">
                 <span className="font-bebas text-[80px] text-signal leading-[0.78]">{n}</span>
                 <h3 className="font-bebas text-[28px] text-ink leading-tight tracking-wide">{title}</h3>
                 <p className="font-serif text-[15px] text-ink/60 leading-[1.65]">{body}</p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -132,7 +102,7 @@ export default function ReportNews() {
           {/* Left — dark guidelines panel */}
           <div className="bg-[#0a0a0a] px-8 py-10 md:px-10 md:py-12">
             <Reveal>
-              <h3 className="font-bebas text-[32px] text-white mb-6 tracking-wide">Before You Submit</h3>
+              <h2 className="font-bebas text-[32px] text-white mb-6 tracking-wide">Before You Submit</h2>
               <ul className="flex flex-col gap-5">
                 {GUIDELINES.map((g, i) => (
                   <li key={i} className="flex items-start gap-3">
@@ -144,12 +114,12 @@ export default function ReportNews() {
                 ))}
               </ul>
               <div className="mt-10 pt-8 border-t border-white/[0.08]">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-white/30 mb-2">Direct WhatsApp</p>
-                <a href="https://wa.me/919395616617" target="_blank" rel="noopener noreferrer"
+                <p className="font-mono text-[10px] uppercase tracking-widest text-white/70 mb-2">Direct WhatsApp</p>
+                <a href={wa('Hi Ishan Bangla, I want to report a news story.')} target="_blank" rel="noopener noreferrer"
                   className="font-bebas text-[28px] text-white hover:text-signal transition-colors duration-150 block">
                   +91 93956 16617
                 </a>
-                <p className="font-serif text-[13px] text-white/35 mt-1">Send photos & videos directly to this number.</p>
+                <p className="font-serif text-[13px] text-white/70 mt-1">Send photos & videos directly to this number.</p>
               </div>
             </Reveal>
           </div>
@@ -157,7 +127,7 @@ export default function ReportNews() {
           {/* Right — form */}
           <div className="bg-white px-8 py-10 md:px-10 md:py-12 flex flex-col">
             <Reveal className="flex flex-col gap-6 flex-1">
-              <h3 className="font-bebas text-[32px] text-ink tracking-wide">Submit Your Story</h3>
+              <h2 className="font-bebas text-[32px] text-ink tracking-wide">Submit Your Story</h2>
               <Field label="Your Name (optional)">
                 <input
                   type="text"
@@ -195,13 +165,13 @@ export default function ReportNews() {
                 </svg>
                 Send via WhatsApp
               </button>
-              <p className="text-center font-mono text-[10px] text-ink/30 uppercase tracking-widest">
+              <p className="text-center font-mono text-[10px] text-ink/70 uppercase tracking-widest">
                 Or call: +91 93956 16617
               </p>
             </Reveal>
           </div>
         </div>
       </section>
-    </motion.main>
+    </main>
   )
 }

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { Wordmark } from './Wordmark'
 import { BUNDLES, LOWEST_PRICE, rupees } from '../data/ads'
 import { PHONE_DISPLAY, SOCIAL, totalMonthlyViews } from '../data/site'
 
@@ -60,10 +59,9 @@ export default function Navbar() {
           {/* Full-width flex with padding — no max-w centering container */}
           <div className="px-5 md:px-10 lg:px-16 h-[60px] flex items-center justify-between gap-6">
 
-            {/* LEFT — Wordmark */}
+            {/* LEFT — Logo */}
             <Link to="/" className="flex items-center gap-3 shrink-0 transition-opacity duration-200 hover:opacity-80">
-              <img src="/assets/logo-dark.webp" alt="Ishan Bangla logo" width={360} height={246} className="h-11 w-auto" />
-              <Wordmark size="md" />
+              <img src="/assets/logo-dark.webp" alt="Ishan Bangla" width={360} height={246} className="h-12 w-auto" />
             </Link>
 
             {/* CENTER — Nav links (desktop) */}

@@ -30,8 +30,6 @@ const PRODUCTION = [
   { photo: 'monima-sinha.webp',         name: 'Monima Sinha',         role: 'Publisher'    },
   { photo: 'biplab-sharma.webp',        name: 'Biplab Sharma',        role: 'Video Editor' },
   { photo: 'dugraprasad-sonar.webp',    name: 'Dugraprasad Sonar',    role: 'Video Editor' },
-  { photo: 'debarun-roy-chowdhury.webp',name: 'Debarun Roy Chowdhury',role: 'Video Editor' },
-  { photo: 'bablu-rajbhar.webp',        name: 'Bablu Rajbhar',        role: 'Video Editor' },
 ]
 const REPORTERS = [
   { photo: 'shamindra-paul.webp', name: 'Shamindra Paul', role: 'Reporter' },

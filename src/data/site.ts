@@ -22,9 +22,9 @@ export const wa = (message: string) =>
    Put the number in place of null (plain digits, e.g. 115000).
    While a value is null the site shows "On request" instead of a figure. */
 export const AUDIENCE: Record<string, number | null> = {
-  youtubeSubscribers: 265_000,
-  facebookFollowers: null,     // TODO: Facebook followers
-  instagramFollowers: null,    // TODO: Instagram followers
+  youtubeSubscribers: 270_000,
+  facebookFollowers: 264_000,
+  instagramFollowers: 17_000,
   youtubeMonthlyViews: null,   // TODO: YouTube monthly views
   facebookMonthlyViews: null,  // TODO: Facebook monthly views
   instagramMonthlyViews: null, // TODO: Instagram monthly views

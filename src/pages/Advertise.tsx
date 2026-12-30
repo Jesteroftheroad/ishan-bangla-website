@@ -304,7 +304,6 @@ function FinalCta() {
           <WhatsAppLink href={FEATURED_LINK} className={`${BTN} border-wa bg-wa text-ink`}>
             Book {FEATURED.name} {rupees(FEATURED.price)}
           </WhatsAppLink>
-          {/* TODO: add public/ishan-bangla-media-kit.pdf and this becomes the download button */}
           {__HAS_MEDIA_KIT__ ? (
             <a href="/ishan-bangla-media-kit.pdf" download className={`${BTN} border-white/60 text-white`}>Download media kit PDF</a>
           ) : (

@@ -25,7 +25,7 @@ export const AUDIENCE: Record<string, number | null> = {
   youtubeSubscribers: 270_000,
   facebookFollowers: 264_000,
   instagramFollowers: 17_000,
-  youtubeMonthlyViews: null,   // TODO: YouTube monthly views
+  youtubeMonthlyViews: 2_000_000, // owner says 2 to 3 million; lower figure used
   facebookMonthlyViews: 15_000_000,
   instagramMonthlyViews: null, // TODO: Instagram monthly views
   cableHouseholds: null,       // TODO: cable TV households

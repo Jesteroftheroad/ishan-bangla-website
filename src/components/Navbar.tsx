@@ -62,7 +62,7 @@ export default function Navbar() {
 
             {/* LEFT — Wordmark */}
             <Link to="/" className="flex items-center gap-3 shrink-0 transition-opacity duration-200 hover:opacity-80">
-              <img src="/assets/logo-96.webp" alt="Ishan Bangla logo" width={40} height={40} />
+              <img src="/assets/logo-dark.webp" alt="Ishan Bangla logo" width={360} height={246} className="h-11 w-auto" />
               <Wordmark size="md" />
             </Link>
 

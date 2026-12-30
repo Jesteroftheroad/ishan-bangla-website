@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Wordmark } from './Wordmark'
 import { EMAIL, PHONE_DISPLAY, SOCIAL, wa } from '../data/site'
 
 const { youtube: YT, facebook: FB, instagram: IG } = SOCIAL
@@ -11,9 +10,10 @@ export default function Footer() {
       {/* ── Main columns ── */}
       <div className="max-w-6xl mx-auto px-5 md:px-10 lg:px-16 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
 
-        {/* LEFT — wordmark (the logo file has a white panel, which looks boxed on dark) + tagline + socials */}
+        {/* LEFT — logo (transparent version for dark backgrounds) + tagline + socials */}
         <div>
-          <div className="mb-5"><Wordmark size="lg" /></div>
+          <img src="/assets/logo-dark.webp" alt="Ishan Bangla logo" width={360} height={246} loading="lazy"
+            className="mb-6 h-28 w-auto" />
           <p className="font-serif text-sm italic text-white/70 leading-relaxed mb-6">
             Always first. Always accurate.<br />
             The voice of Barak Valley since day one.

@@ -31,9 +31,11 @@ export const AUDIENCE: Record<string, number | null> = {
   cableHouseholds: null,       // TODO: cable TV households
 }
 
+/** 15,000,000 → "1.5 crore", 2,000,000 → "20 lakh", 264,000 → "264K" */
 const compact = (n: number) => {
   const short = (v: number) => String(Math.floor(v * 10) / 10)
-  if (n >= 1_000_000) return `${short(n / 1_000_000)}M`
+  if (n >= 10_000_000) return `${short(n / 10_000_000)} crore`
+  if (n >= 1_000_000) return `${short(n / 100_000)} lakh`
   if (n >= 1_000) return `${short(n / 1_000)}K`
   return String(n)
 }

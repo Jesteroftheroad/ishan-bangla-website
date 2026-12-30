@@ -84,7 +84,7 @@ function Hero() {
             <div className="px-4 py-9 md:py-11">
               {totalMonthlyViews ? (
                 <>
-                  <p className="font-bebas whitespace-nowrap text-[72px] leading-[0.9] text-white">{totalMonthlyViews}</p>
+                  <p className="font-bebas text-[clamp(78px,9vw,120px)] leading-[0.85] text-white">{totalMonthlyViews}</p>
                   <p className="mt-2 font-serif text-sm italic text-[#c9c4bb]">monthly views across platforms</p>
                 </>
               ) : (
@@ -108,7 +108,7 @@ function Hero() {
           <article key={s.plat} className={`relative flex flex-col border-2 border-ink bg-[#FCFBF7] px-6 pb-6 pt-7 ${BRUTAL}`}>
             <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: s.accent }} />
             <h3 className="mb-2.5 font-mono text-[13px] font-medium uppercase tracking-[0.16em]">{s.plat}</h3>
-            <p className={`font-bebas leading-none text-signal ${s.value === 'On request' ? 'text-[40px]' : 'text-[52px]'}`}>{s.value}</p>
+            <p className={`font-bebas leading-none text-signal ${s.value === 'On request' ? 'text-[40px]' : 'text-[72px]'}`}>{s.value}</p>
             <p className="mt-1 font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-[#635e56]">{s.label}</p>
             <div className="mt-[18px] border-t-2 border-ink pt-3.5">
               <p className="font-mono text-[12px] font-medium uppercase tracking-[0.12em] text-[#635e56]">{s.subLabel}</p>
